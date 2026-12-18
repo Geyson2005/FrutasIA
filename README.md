@@ -79,8 +79,6 @@ Laravel utiliza `http://localhost:8001` como URL predeterminada de la API Python
 PYTHON_AI_URL=http://localhost:8001
 ```
 
-No publiques el archivo `.env`.
-
 ## Instalar el microservicio
 
 En otra terminal:
@@ -124,20 +122,6 @@ El entrenamiento genera `modelo_frutas.h5`, `clase_indices.json` y `entrenamient
 
 Reinicia la API después de entrenar para que cargue el nuevo modelo. Hay más detalles en [la documentación del microservicio](microservicio-ia/README.md).
 
-## Publicar en GitHub
-
-El dataset contiene miles de imágenes y ocupa alrededor de 1,84 GB. Usa Git LFS para el dataset y el modelo antes de `git add`:
-
-```powershell
-git lfs install
-git lfs track "microservicio-ia/fruit_ripeness_dataset/**"
-git lfs track "microservicio-ia/modelo_frutas.h5"
-git add .
-git lfs ls-files
-git status --short
-```
-
-Comprueba que `git lfs ls-files` incluya las imágenes y que `git status` no incluya `.env`, entornos virtuales ni `vendor`. Verifica la licencia y los permisos de redistribución de las imágenes antes de hacer público el repositorio. Git LFS tiene límites de almacenamiento y transferencia según la cuenta de GitHub.
 
 ## Datos iniciales
 
