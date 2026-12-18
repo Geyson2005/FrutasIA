@@ -1,12 +1,12 @@
 # FrutasIA
 
-Sistema web para analizar frutas mediante visión artificial. Laravel gestiona usuarios, capturas, lotes, historial y reportes. Un microservicio Python con FastAPI utiliza un modelo MobileNetV2 para clasificar imágenes como **Fresca**, **Madura** o **Podrida**.
+FrutasIA analiza fotografías de frutas mediante visión artificial y *machine learning*. Un microservicio Python con FastAPI utiliza MobileNetV2 para clasificar cada fruta como **fresca**, **madura** o **podrida**. Laravel registra los resultados por lote en MySQL para consultar el historial y generar reportes de calidad.
 
 ## Tecnologías
 
 - PHP 8.2 o superior y Laravel 12
 - Python 3.12, FastAPI y TensorFlow 2.16
-- SQLite por defecto
+- MySQL con migraciones de Laravel
 - Vite y Tailwind CSS
 
 ## Estructura
@@ -32,23 +32,47 @@ Si `microservicio-ia` aún está fuera de esta carpeta, cópiala dentro de `frut
 
 ## Requisitos
 
-Instala PHP, Composer, Node.js con npm, Python 3.12 y Git. Si el dataset está almacenado con Git LFS, instala también Git LFS y ejecuta `git lfs install` antes de clonar el repositorio.
+Instala MySQL Server, PHP con la extensión `pdo_mysql`, Composer, Node.js con npm, Python 3.12 y Git. Si el dataset está almacenado con Git LFS, instala también Git LFS y ejecuta `git lfs install` antes de clonar el repositorio.
 
-## Instalar Laravel
+## Configurar MySQL y Laravel
 
-En PowerShell, desde la raíz del proyecto:
+**1. Crea la base de datos.** Inicia el servidor MySQL y ejecuta esta consulta en MySQL Workbench, phpMyAdmin o el cliente de MySQL.
+
+```sql
+CREATE DATABASE IF NOT EXISTS frutas_ai
+  CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+```
+
+**2. Prepara Laravel.** Desde la raíz del proyecto, instala las dependencias en PowerShell. El último comando crea `.env` si aún no existe.
 
 ```powershell
 composer install
 npm install
-Copy-Item .env.example .env
-php artisan key:generate
-if (!(Test-Path database/database.sqlite)) { New-Item -ItemType File -Path database/database.sqlite }
-php artisan migrate --seed
-php artisan storage:link
+if (!(Test-Path .env)) { Copy-Item .env.example .env }
 ```
 
-Si `database/database.sqlite` ya existe, conserva ese archivo. El proyecto usa SQLite por defecto; para otra base de datos, configura las variables `DB_*` en `.env` antes de migrar.
+**3. Configura la conexión.** En `.env`, sustituye el bloque de base de datos de la plantilla por el siguiente. Usa las credenciales de una cuenta MySQL con permisos para crear y modificar tablas en `frutas_ai`.
+
+```dotenv
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=frutas_ai
+DB_USERNAME=tu_usuario
+DB_PASSWORD="tu_contraseña"
+```
+
+**4. Crea las tablas y carga los datos iniciales.** Para una instalación nueva, ejecuta los siguientes comandos desde la raíz del proyecto.
+
+```powershell
+php artisan key:generate
+php artisan config:clear
+php artisan migrate --seed
+php artisan storage:link
+php artisan migrate:status
+```
+
+Las [migraciones](database/migrations) definen las tablas y relaciones para usuarios, catálogo de frutas, lotes, turnos e historial de análisis. Los [seeders](database/seeders) cargan el catálogo inicial, la configuración del sistema y las cuentas de demostración. Comprueba que las migraciones aparezcan como `Ran` en la salida de `migrate:status`. Para actualizar una instalación existente, ejecuta `php artisan migrate`.
 
 Laravel utiliza `http://localhost:8001` como URL predeterminada de la API Python. Si esta corre en otro host o puerto, agrega a `.env`:
 
