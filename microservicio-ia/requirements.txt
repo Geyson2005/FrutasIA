@@ -1,0 +1,15 @@
+# ── Microservicio FrutasIA ──────────────────────────────────────
+# Instalar con: pip install -r requirements.txt
+
+# API
+fastapi==0.111.0
+uvicorn[standard]==0.29.0
+python-multipart==0.0.9
+
+# IA / Visión
+tensorflow==2.16.1        # incluye Keras 3
+numpy==1.26.4
+Pillow==10.3.0
+
+# Utilidades
+python-dotenv==1.0.1

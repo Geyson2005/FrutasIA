@@ -1,0 +1,27 @@
+{
+  "clases": [
+    "Fresca",
+    "Madura",
+    "Podrida"
+  ],
+  "clase_indices": {
+    "Fresca": 0,
+    "Madura": 1,
+    "Podrida": 2
+  },
+  "img_size": [
+    224,
+    224
+  ],
+  "mapeo_dataset": {
+    "freshapples": "Fresca",
+    "freshbanana": "Fresca",
+    "freshoranges": "Fresca",
+    "unripe_apple": "Madura",
+    "unripe_banana": "Madura",
+    "unripe_orange": "Madura",
+    "rottenapples": "Podrida",
+    "rottenbanana": "Podrida",
+    "rottenoranges": "Podrida"
+  }
+}

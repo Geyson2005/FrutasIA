@@ -1,0 +1,16 @@
+{
+  "fecha": "2026-06-25T15:24:45.420417",
+  "dataset": "./fruit_ripeness_dataset",
+  "clases": [
+    "Fresca",
+    "Madura",
+    "Podrida"
+  ],
+  "total_imagenes_train": 16217,
+  "epochs_fase1": 11,
+  "epochs_fase2": 10,
+  "val_accuracy_fase1": 0.984755277633667,
+  "val_accuracy_fase2": 0.9874297976493835,
+  "mejor_val_accuracy": 0.9874297976493835,
+  "modelo_output": "modelo_frutas.h5"
+}

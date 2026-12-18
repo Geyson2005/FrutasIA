@@ -1,0 +1,193 @@
+.toolbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 20px;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .toolbar-left h5 {
+        font-family: 'Sora', sans-serif;
+        font-size: 1rem;
+        font-weight: 700;
+        color: #1a4731;
+        margin: 0 0 4px;
+    }
+
+    .toolbar-left p {
+        font-size: .78rem;
+        color: #8a9e96;
+        margin: 0;
+    }
+
+    .btn-ia {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 10px 20px;
+        border-radius: 10px;
+        font-size: .88rem;
+        font-weight: 600;
+        border: none;
+        cursor: pointer;
+        text-decoration: none;
+        transition: all .2s;
+        font-family: 'DM Sans', sans-serif;
+    }
+
+    .btn-verde { background: #40916c; color: #fff; }
+    .btn-verde:hover { background: #2d6a4f; color: #fff; }
+
+    /* Stats top */
+    .stats-mini {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+        margin-bottom: 20px;
+    }
+
+    .stat-m {
+        background: #fff;
+        border-radius: 12px;
+        padding: 16px 20px;
+        box-shadow: 0 2px 12px rgba(26,71,49,.06);
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .stat-m .ico {
+        font-size: 1.5rem;
+        width: 42px; height: 42px;
+        border-radius: 10px;
+        display: flex; align-items: center; justify-content: center;
+    }
+
+    .stat-m h4 {
+        font-family: 'Sora', sans-serif;
+        font-size: 1.5rem;
+        font-weight: 800;
+        color: #1a4731;
+        margin: 0;
+        line-height: 1;
+    }
+
+    .stat-m p { font-size: .72rem; color: #8a9e96; margin: 3px 0 0; }
+
+    /* Tabla */
+    .tabla-card {
+        background: #fff;
+        border-radius: 16px;
+        box-shadow: 0 2px 20px rgba(26,71,49,.07);
+        overflow: hidden;
+    }
+
+    .tabla-card table thead th {
+        background: #f6faf7;
+        color: #5a7a6a;
+        font-size: .73rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: .07em;
+        border: none;
+        padding: 14px 18px;
+    }
+
+    .tabla-card table tbody td {
+        padding: 14px 18px;
+        vertical-align: middle;
+        border-color: #f0f4f2;
+        font-size: .88rem;
+    }
+
+    .tabla-card table tbody tr:hover { background: #fafcfb; }
+
+    .fruta-nombre {
+        font-family: 'Sora', sans-serif;
+        font-weight: 700;
+        color: #1a4731;
+        font-size: .9rem;
+    }
+
+    .fruta-variedad {
+        font-size: .75rem;
+        color: #8a9e96;
+        margin-top: 2px;
+    }
+
+    .badge-activo {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        font-size: .72rem;
+        font-weight: 700;
+        padding: 4px 12px;
+        border-radius: 20px;
+        cursor: pointer;
+        transition: all .2s;
+        border: none;
+        font-family: 'DM Sans', sans-serif;
+    }
+
+    .badge-activo.si   { background: #d1fae5; color: #065f46; }
+    .badge-activo.no   { background: #fee2e2; color: #991b1b; }
+    .badge-activo:hover { opacity: .8; transform: scale(.97); }
+
+    .precio-tag {
+        background: #fef3c7;
+        color: #92400e;
+        font-size: .78rem;
+        font-weight: 700;
+        padding: 3px 10px;
+        border-radius: 8px;
+        font-family: 'Sora', sans-serif;
+    }
+
+    .costo-unitario {
+        font-size: .78rem;
+        color: #dc2626;
+        font-weight: 600;
+    }
+
+    /* Acciones */
+    .acciones { display: flex; gap: 6px; }
+
+    .btn-accion {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 6px 13px;
+        border-radius: 8px;
+        font-size: .78rem;
+        font-weight: 600;
+        border: none;
+        cursor: pointer;
+        text-decoration: none;
+        transition: all .2s;
+        font-family: 'DM Sans', sans-serif;
+    }
+
+    .btn-editar  { background: #dbeafe; color: #1e40af; }
+    .btn-editar:hover  { background: #bfdbfe; color: #1e40af; }
+
+    .btn-eliminar { background: #fee2e2; color: #991b1b; }
+    .btn-eliminar:hover { background: #fecaca; color: #991b1b; }
+
+    /* Paginación */
+    .page-link { color: #40916c; border-color: #e4ede8; font-size: .82rem; }
+    .page-item.active .page-link { background: #40916c; border-color: #40916c; }
+    .pagination { padding: 14px 18px; border-top: 1px solid #f0f4f2; margin: 0; justify-content: end; }
+
+    /* Info IA pill */
+    .ia-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        background: #ede9fe;
+        color: #5b21b6;
+        font-size: .68rem;
+        font-weight: 700;
+        padding: 2px 8px;
+        border-radius: 20px;
+    }
