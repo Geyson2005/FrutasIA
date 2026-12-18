@@ -28,7 +28,6 @@ frutas-ia/
         └── test/
 ```
 
-Si `microservicio-ia` aún está fuera de esta carpeta, cópiala dentro de `frutas-ia` antes de publicar el proyecto como un solo repositorio. No copies `venv`, `.venv`, `__pycache__` ni archivos `.env` privados.
 
 ## Requisitos
 
